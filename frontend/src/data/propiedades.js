@@ -1,10 +1,10 @@
 // Datos de ejemplo. Más adelante se pueden reemplazar por un fetch al backend.
 
 export const EMPRESA = {
-  nombre: 'Inmobiliaria Norte',
+  nombre: 'Adelson Inmobiliaria',
   telefonos: ['362 400-0000', '362 400-0001'],
   whatsapp: '5493624000000',
-  email: 'contacto@inmobiliarianorte.com.ar',
+  email: 'contacto@adelsoninmobiliaria.com.ar',
   direccion: 'Av. Siempre Viva 123, Resistencia, Chaco',
   horario: 'Lunes a Viernes de 9 a 19 hs',
   desde: 1996,
@@ -25,12 +25,13 @@ export const OPERACIONES = [
   { id: 'temporario', nombre: 'Alquiler temporario' },
 ]
 
-const img = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=70`
-
-
-
-export const formatearPrecio = (precio, moneda) =>
-  `${moneda === 'USD' ? 'USD' : '$'} ${precio.toLocaleString('es-AR')}`
+export const formatearPrecio = (precio, moneda) => {
+  if (precio === null || precio === undefined || Number.isNaN(Number(precio))) {
+    return 'Consultar precio'
+  }
+  const esDolar = moneda === 'USD' || moneda === 'Dólares'
+  return `${esDolar ? 'USD' : '$'} ${Number(precio).toLocaleString('es-AR')}`
+}
 
 export const nombreOperacion = (id) => OPERACIONES.find((o) => o.id === id)?.nombre ?? id
 export const nombreTipo = (id) => TIPOS.find((t) => t.id === id)?.nombre ?? id

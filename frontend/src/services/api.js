@@ -1,64 +1,83 @@
 // src/services/api.js
 
-const API_URL = import.meta.env.VITE_API_URL || '';
+const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '')
 
 /**
- * Función genérica para realizar peticiones al backend en Go
+ * Función genérica para realizar peticiones al backend en Go.
+ * Devuelve el sobre completo ({ data, meta }) para conservar la paginación.
  */
 async function fetchAPI(endpoint, options = {}) {
-  const token = localStorage.getItem('token'); // Por si necesitas enviar autenticación en rutas privadas
+  const token = localStorage.getItem('token')
 
   const headers = {
     'Content-Type': 'application/json',
     ...(token && { Authorization: `Bearer ${token}` }),
     ...options.headers,
-  };
+  }
 
   const response = await fetch(`${API_URL}${endpoint}`, {
     ...options,
     headers,
-  });
+  })
 
   if (response.status === 204) {
-    return null; // Respuesta vacía exitosa (ej. Delete)
+    return null
   }
 
-  const result = await response.json();
+  let result = null
+  try {
+    result = await response.json()
+  } catch {
+    throw new Error('La respuesta del servidor no es válida.')
+  }
 
   if (!response.ok) {
-    throw new Error(result.error?.message || 'Ocurrió un error en la solicitud');
+    throw new Error(result?.error?.message || 'Ocurrió un error en la solicitud')
   }
 
-  return result.data; // Retorna directamente la propiedad "data" que devuelve tu backend en Go
+  return result
 }
 
-/**
- * Servicios específicos para Inmuebles
- */
+const dataOf = (result) => result?.data ?? result
+
 export const inmueblesService = {
-  // Obtener lista de inmuebles (admite filtros opcionales como query params)
   async listar(filtros = {}) {
-    const params = new URLSearchParams();
+    const params = new URLSearchParams()
     Object.entries(filtros).forEach(([key, value]) => {
       if (value !== undefined && value !== null && value !== '') {
-        params.append(key, value);
+        params.append(key, value)
       }
-    });
+    })
 
-    const queryString = params.toString() ? `?${params.toString()}` : '';
-    return fetchAPI(`/api/v1/inmuebles${queryString}`);
+    const queryString = params.toString() ? `?${params.toString()}` : ''
+    const result = await fetchAPI(`/api/v1/inmuebles${queryString}`)
+    return {
+      data: result?.data ?? [],
+      meta: result?.meta ?? { page: 1, pageSize: 20, total: 0, totalPages: 0 },
+    }
   },
 
-  // Obtener un inmueble por su ID
   async obtenerPorId(id) {
-    return fetchAPI(`/api/v1/inmuebles/${id}`);
+    return dataOf(await fetchAPI(`/api/v1/inmuebles/${id}`))
   },
 
-  // Enviar consulta pública sobre un inmueble
   async enviarConsultaPublica(inmuebleId, datosConsulta) {
-    return fetchAPI(`/api/v1/inmuebles/${inmuebleId}/consultas`, {
-      method: 'POST',
-      body: JSON.stringify(datosConsulta),
-    });
+    return dataOf(
+      await fetchAPI(`/api/v1/inmuebles/${inmuebleId}/consultas`, {
+        method: 'POST',
+        body: JSON.stringify(datosConsulta),
+      }),
+    )
   },
-};
+}
+
+export const contactoService = {
+  async enviar(datosConsulta) {
+    return dataOf(
+      await fetchAPI('/api/v1/contacto', {
+        method: 'POST',
+        body: JSON.stringify(datosConsulta),
+      }),
+    )
+  },
+}

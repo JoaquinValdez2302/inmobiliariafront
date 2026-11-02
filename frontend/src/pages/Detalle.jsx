@@ -58,6 +58,10 @@ export default function Detalle() {
   const imagenes = imagenesRaw.map((img) => img.urlArchivo || img).filter(Boolean)
   const imagenFallback = 'https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=900&q=70'
   const listaImagenes = imagenes.length > 0 ? imagenes : [imagenFallback]
+  const usarFallback = (event) => {
+    event.currentTarget.onerror = null
+    event.currentTarget.src = imagenFallback
+  }
 
   // Atributos mapeados desde el backend
   const operacion = propiedad.tipoOperacion || ''
@@ -76,8 +80,8 @@ export default function Detalle() {
       <div className="detalle-grid">
         <div>
           <div className="galeria-principal">
-            <img src={listaImagenes[foto] || imagenFallback} alt={propiedad.titulo} />
-            <span className={`badge badge-${operacion.toLowerCase()}`}>
+            <img src={listaImagenes[foto] || imagenFallback} alt={propiedad.titulo} onError={usarFallback} />
+            <span className={`badge badge-${operacion.toLowerCase().replace(/\s+/g, '-')}`}>
               {nombreOperacion(operacion)}
             </span>
           </div>
@@ -85,7 +89,7 @@ export default function Detalle() {
             <div className="galeria-thumbs">
               {listaImagenes.map((src, i) => (
                 <button key={src + i} className={i === foto ? 'active' : ''} onClick={() => setFoto(i)}>
-                  <img src={src} alt={`Foto ${i + 1}`} />
+                  <img src={src} alt={`Foto ${i + 1}`} onError={usarFallback} />
                 </button>
               ))}
             </div>

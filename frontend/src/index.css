@@ -91,6 +91,19 @@ p + p { margin-top: 0.8rem; }
 .card-location { color: var(--texto-suave); font-size: 0.88rem; }
 .card-features { display: flex; flex-wrap: wrap; gap: 14px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--borde); font-size: 0.85rem; color: var(--texto-suave); }
 
+.property-card { display: flex; flex-direction: column; height: 100%; background: #fff; border-radius: var(--radio); overflow: hidden; box-shadow: var(--sombra); transition: transform 0.2s, box-shadow 0.2s; }
+.property-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(15, 40, 70, 0.15); }
+.property-card:focus-visible { outline: 3px solid var(--acento); outline-offset: 2px; }
+.card-image-container { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--borde); }
+.card-image { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.property-card:hover .card-image { transform: scale(1.05); }
+.card-content { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.badge-operacion { position: absolute; top: 12px; left: 12px; color: #fff; font-size: 0.75rem; font-weight: 700; padding: 4px 10px; border-radius: 4px; text-transform: uppercase; letter-spacing: 0.03em; background: var(--primario); }
+.badge-operacion.badge-alquiler { background: var(--acento); }
+.badge-operacion.badge-alquiler-temporario { background: #e38b1b; }
+.btn-detalle { display: inline-block; margin-top: 14px; padding: 10px 18px; border-radius: 6px; background: var(--primario); color: #fff; font-weight: 600; text-align: center; transition: background 0.2s; }
+.property-card:hover .btn-detalle { background: var(--primario-oscuro); }
+
 /* Servicios */
 .servicios-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
 .servicio { text-align: center; padding: 28px 20px; border-radius: var(--radio); background: var(--fondo-alt); }
@@ -154,6 +167,10 @@ p + p { margin-top: 0.8rem; }
 .socials { display: flex; flex-direction: column; gap: 6px; }
 .footer-bottom { border-top: 1px solid #25384a; text-align: center; padding: 16px; font-size: 0.85rem; }
 .whatsapp-float { position: fixed; right: 20px; bottom: 20px; width: 56px; height: 56px; border-radius: 50%; background: #25d366; display: grid; place-items: center; font-size: 1.6rem; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25); z-index: 60; }
+
+.form-error { color: #b91c1c; background: #fef2f2; padding: 10px 12px; border-radius: 6px; font-size: 0.9rem; }
+.paginacion { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 32px; flex-wrap: wrap; }
+.paginacion .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
 /* Responsive */
 @media (max-width: 960px) {

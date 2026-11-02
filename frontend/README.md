@@ -1,16 +1,30 @@
-# React + Vite
+# Adelson Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Sitio público en React + Vite que consume la API en Go de `adelson-backend`.
 
-Currently, two official plugins are available:
+## Desarrollo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+Por defecto usa `VITE_API_URL=http://localhost:8080` desde `.env.development`. Vite también proxya `/api` hacia `http://localhost:8080`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Build
 
-## Expanding the Oxlint configuration
+```bash
+npm run build
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Deploy en Cloudflare Workers
+
+El proyecto usa Workers Static Assets con fallback SPA definido en `wrangler.jsonc`.
+
+```bash
+npm run deploy
+```
+
+El build de producción toma `VITE_API_URL` desde `.env.production` (`https://adelson-backend.onrender.com`). La URL pública esperada es `https://inmobiliariafront.joaquinr-val.workers.dev`.
+
+Recordar agregar ese dominio a `ALLOWED_ORIGINS` en el backend.

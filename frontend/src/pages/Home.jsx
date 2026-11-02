@@ -15,17 +15,18 @@ const SERVICIOS = [
 export default function Home() {
   const [destacadas, setDestacadas] = useState([])
   const [cargando, setCargando] = useState(true)
+  const [error, setError] = useState(null)
 
   useEffect(() => {
     async function cargarDestacadas() {
       try {
         setCargando(true)
-        // Traemos las propiedades del backend (puedes limitar o tomar las primeras)
-        const data = await inmueblesService.listar()
-        // Tomamos por ejemplo las primeras 6 para la sección de destacados
-        setDestacadas(data ? data.slice(0, 6) : [])
+        setError(null)
+        const { data } = await inmueblesService.listar({ page: 1, pageSize: 6 })
+        setDestacadas(data)
       } catch (err) {
         console.error('Error al cargar propiedades destacadas:', err)
+        setError(err.message || 'No pudimos cargar las propiedades destacadas.')
       } finally {
         setCargando(false)
       }
@@ -67,6 +68,8 @@ export default function Home() {
           
           {cargando ? (
             <p className="empty">Cargando propiedades...</p>
+          ) : error ? (
+            <p className="empty">Error de conexión con la API: {error}</p>
           ) : destacadas.length > 0 ? (
             <div className="cards-grid">
               {destacadas.map((p) => (
