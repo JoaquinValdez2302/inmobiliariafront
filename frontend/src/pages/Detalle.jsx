@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import ContactForm from '../components/ContactForm'
+import PropertyMap from '../components/PropertyMap'
 import { inmueblesService } from '../services/api'
 import { EMPRESA, formatearPrecio, nombreOperacion, nombreTipo } from '../data/propiedades'
 
@@ -123,6 +124,17 @@ export default function Detalle() {
             <>
               <h2>Descripción</h2>
               <p style={{ whiteSpace: 'pre-line' }}>{propiedad.descripcion}</p>
+            </>
+          )}
+
+          {propiedad.latitud != null && propiedad.longitud != null && (
+            <>
+              <h2>Ubicación</h2>
+              <PropertyMap
+                latitud={propiedad.latitud}
+                longitud={propiedad.longitud}
+                titulo={propiedad.titulo}
+              />
             </>
           )}
         </div>
