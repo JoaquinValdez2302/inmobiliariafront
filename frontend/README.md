@@ -1,6 +1,6 @@
-# Adelson Frontend
+# Adelson Inmobiliaria — Frontend
 
-Sitio público en React + Vite que consume la API en Go de `adelson-backend`.
+Sitio público y panel administrativo construidos con React + Vite y desplegados en Cloudflare Workers.
 
 ## Desarrollo
 
@@ -9,22 +9,27 @@ npm install
 npm run dev
 ```
 
-Por defecto usa `VITE_API_URL=http://localhost:8080` desde `.env.development`. Vite también proxya `/api` hacia `http://localhost:8080`.
+El sitio público queda en `http://localhost:5173` y el panel en `http://localhost:5173/admin`.
 
-## Build
+Durante desarrollo, `/api` se proxya a `http://localhost:8080`. Para usar el backend de producción, definir `VITE_API_URL=https://adelson-backend.onrender.com` en `.env.development`.
+
+## Build y deploy
 
 ```bash
+npm run lint
 npm run build
-```
-
-## Deploy en Cloudflare Workers
-
-El proyecto usa Workers Static Assets con fallback SPA definido en `wrangler.jsonc`.
-
-```bash
 npm run deploy
 ```
 
-El build de producción toma `VITE_API_URL` desde `.env.production` (`https://adelson-backend.onrender.com`). La URL pública esperada es `https://inmobiliariafront.joaquinr-val.workers.dev`.
+El Worker (`worker/index.js`) hace tres cosas:
 
-Recordar agregar ese dominio a `ALLOWED_ORIGINS` en el backend.
+- Proxy de `/api/*` hacia Render con cookies first-party.
+- Servicio de imágenes desde el binding R2 `IMAGES` en `/media/*`.
+- Entrega de assets estáticos y fallback SPA.
+
+R2 debe tener configurado CORS para permitir `PUT` desde el dominio del Worker y `http://localhost:5173`.
+
+## Variables
+
+- `VITE_API_URL`: vacío en producción para usar el proxy del Worker.
+- Bucket R2: `adelson-inmuebles` (binding `IMAGES` en `wrangler.jsonc`).

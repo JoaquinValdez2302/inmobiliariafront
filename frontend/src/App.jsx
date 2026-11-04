@@ -8,6 +8,7 @@ import Detalle from './pages/Detalle'
 import Tasaciones from './pages/Tasaciones'
 import Nosotros from './pages/Nosotros'
 import Contacto from './pages/Contacto'
+import AdminApp from './admin/AdminApp'
 
 function ScrollArriba() {
   const { pathname } = useLocation()
@@ -18,22 +19,33 @@ function ScrollArriba() {
 }
 
 export default function App() {
+  const { pathname } = useLocation()
+  const isAdmin = pathname === '/admin' || pathname.startsWith('/admin/')
+
   return (
     <>
       <ScrollArriba />
-      <Header />
-      <main>
+      {isAdmin ? (
         <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/propiedades" element={<Propiedades />} />
-          <Route path="/propiedad/:id" element={<Detalle />} />
-          <Route path="/tasaciones" element={<Tasaciones />} />
-          <Route path="/nosotros" element={<Nosotros />} />
-          <Route path="/contacto" element={<Contacto />} />
-          <Route path="*" element={<div className="container section"><h2>Página no encontrada</h2></div>} />
+          <Route path="/admin/*" element={<AdminApp />} />
         </Routes>
-      </main>
-      <Footer />
+      ) : (
+        <>
+          <Header />
+          <main>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/propiedades" element={<Propiedades />} />
+              <Route path="/propiedad/:id" element={<Detalle />} />
+              <Route path="/tasaciones" element={<Tasaciones />} />
+              <Route path="/nosotros" element={<Nosotros />} />
+              <Route path="/contacto" element={<Contacto />} />
+              <Route path="*" element={<div className="container section"><h2>Página no encontrada</h2></div>} />
+            </Routes>
+          </main>
+          <Footer />
+        </>
+      )}
     </>
   )
 }
