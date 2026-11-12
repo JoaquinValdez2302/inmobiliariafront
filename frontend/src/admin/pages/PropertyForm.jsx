@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api } from '../../services/api'
 import { useAuth } from '../AdminAuth'
 import ImageManager from '../components/ImageManager'
+
+const LocationPicker = lazy(() => import('../components/LocationPicker'))
 
 const EMPTY = {
   titulo: '', descripcion: '', tipoOperacion: 'Venta', tipoInmueble: 'Casa', estado: 'Disponible',
@@ -121,6 +123,22 @@ export default function PropertyForm() {
           <label>Ciudad<input value={form.ciudad} onChange={(e) => set('ciudad', e.target.value)} /></label>
           <label>Latitud<input type="number" step="any" value={form.latitud} onChange={(e) => set('latitud', e.target.value)} /></label>
           <label>Longitud<input type="number" step="any" value={form.longitud} onChange={(e) => set('longitud', e.target.value)} /></label>
+          <div className="span-2">
+            <Suspense fallback={<div className="admin-loading">Cargando mapa...</div>}>
+              <LocationPicker
+                latitud={form.latitud}
+                longitud={form.longitud}
+                calle={form.calle}
+                numero={form.numero}
+                barrio={form.barrio}
+                ciudad={form.ciudad}
+                onChange={(latitud, longitud) => {
+                  set('latitud', latitud)
+                  set('longitud', longitud)
+                }}
+              />
+            </Suspense>
+          </div>
         </section>
 
         <div className="admin-form-actions">
