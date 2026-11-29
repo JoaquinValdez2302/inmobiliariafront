@@ -1,14 +1,7 @@
-// Datos de ejemplo. Más adelante se pueden reemplazar por un fetch al backend.
+import empresa from './empresa.json'
 
-export const EMPRESA = {
-  nombre: 'Adelson Inmobiliaria',
-  telefonos: ['362 400-0000', '362 400-0001'],
-  whatsapp: '5493624000000',
-  email: 'contacto@adelsoninmobiliaria.com.ar',
-  direccion: 'Av. Siempre Viva 123, Resistencia, Chaco',
-  horario: 'Lunes a Viernes de 9 a 19 hs',
-  desde: 1996,
-}
+// Datos de la empresa editables en src/data/empresa.json.
+export const EMPRESA = empresa
 
 export const TIPOS = [
   { id: 'casa', nombre: 'Casas', icono: '🏠' },

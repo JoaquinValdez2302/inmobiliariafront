@@ -29,7 +29,7 @@ export default function Header() {
       <nav className="navbar">
         <div className="container navbar-inner">
           <Link to="/" className="logo" onClick={() => setAbierto(false)}>
-            <span className="logo-mark">N</span>
+            <img src={EMPRESA.logo} alt={`Logo de ${EMPRESA.nombre}`} className="logo-mark" />
             <span>
               {EMPRESA.nombre}
               <small>Desde {EMPRESA.desde}</small>
