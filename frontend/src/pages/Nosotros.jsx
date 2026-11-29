@@ -27,7 +27,7 @@ export default function Nosotros() {
           <div className="stats">
             <div><strong>{anios}+</strong><span>años de trayectoria</span></div>
             <div><strong>1500+</strong><span>operaciones realizadas</span></div>
-            <div><strong>300+</strong><span>propiedades administradas</span></div>
+            <div><strong>300+</strong><span>propiedades administradas históricamente</span></div>
           </div>
         </div>
       </section>

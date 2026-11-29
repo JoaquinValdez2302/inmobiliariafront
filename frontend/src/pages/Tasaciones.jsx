@@ -17,7 +17,7 @@ export default function Tasaciones() {
               <li>Martilleros y corredores matriculados.</li>
               <li>Conocimiento del mercado local desde hace décadas.</li>
               <li>Informe de tasación por escrito.</li>
-              <li>Visita a la propiedad sin cargo.</li>
+              <li>Visita a la propiedad con cargo.</li>
             </ul>
           </div>
           <div className="precio-box">
