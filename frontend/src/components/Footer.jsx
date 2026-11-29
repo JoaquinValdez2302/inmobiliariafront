@@ -33,8 +33,12 @@ export default function Footer() {
         <div>
           <h4>Seguinos</h4>
           <div className="socials">
-            <a href="https://facebook.com" target="_blank" rel="noreferrer">Facebook</a>
-            <a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram</a>
+            {EMPRESA.facebook && (
+              <a href={EMPRESA.facebook} target="_blank" rel="noreferrer">Facebook</a>
+            )}
+            {EMPRESA.instagram && (
+              <a href={EMPRESA.instagram} target="_blank" rel="noreferrer">Instagram</a>
+            )}
           </div>
         </div>
       </div>
